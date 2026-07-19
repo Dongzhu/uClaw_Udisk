@@ -1,0 +1,46 @@
+# ============================================================
+# uClaw - Ventoy 多启动U盘制作指南
+# ============================================================
+#
+# 【推荐方案】Ventoy + exFAT数据分区 + ext4持久化分区
+#
+# 步骤:
+# 1. 备份U盘数据
+# 2. 下载Ventoy: https://github.com/ventoy/Ventoy/releases
+# 3. 运行Ventoy2Disk.exe，选择U盘，点击安装
+# 4. 分区配置(可选高级):
+#    - 第一个分区(VTOYEFI): 32MB FAT32，Ventoy自动创建
+#    - 第二个分区: 剩余空间，格式化为exFAT
+#    - 可选第三个分区: 32GB+，格式化为ext4，用于Linux容器存储
+#
+# 5. 将以下ISO放入U盘exFAT分区根目录:
+#    - alpine-standard-3.20-x86_64.iso (应急Linux环境，~200MB)
+#    - uos-desktop-20-professional.iso (统信UOS，可选)
+#    - Kylin-Desktop-V10.iso (银河麒麟，可选)
+#    - openEuler-22.03.iso (openEuler，可选)
+#    - clonezilla.iso (系统备份工具，可选)
+#
+# 6. 将uClaw所有文件复制到exFAT分区
+#
+# 7. BIOS设置U盘启动，Ventoy菜单选择ISO或从硬盘启动
+#
+# 支持: BIOS Legacy + UEFI + Secure Boot
+# ============================================================
+
+# Ventoy插件配置示例(ventoy.json放在VTOYEFI分区/ventoy目录)
+: '
+{
+    "control": [
+        { "VTOY_DEFAULT_MENU_MODE": "0" },
+        { "VTOY_DEFAULT_SEARCH_ROOT": "/ISO" },
+        { "VTOY_TREE_VIEW_MENU_STYLE": "1" }
+    ],
+    "persistence": [
+        {
+            "image": "/alpine-*.iso",
+            "backend": "/ventoy/alpine-persist.dat",
+            "autosel": 1
+        }
+    ]
+}
+'

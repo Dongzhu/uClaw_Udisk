@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>量化回测报告 - 600519</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;background:#0f172a;color:#e2e8f0;padding:24px}
+.wrap{max-width:900px;margin:0 auto}
+.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid #1e293b}
+.header h1{font-size:28px;font-weight:800;background:linear-gradient(135deg,#60A5FA,#38BDF8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.badge{padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600;background:#1e293b;color:#94a3b8}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:28px}
+.kpi{background:#1e293b;border-radius:14px;padding:20px;border:1px solid #334155}
+.kpi-label{font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.kpi-value{font-size:28px;font-weight:800}
+.kpi-sub{font-size:12px;color:#64748b;margin-top:4px}
+.up{color:#10B981} .down{color:#EF4444} .neutral{color:#94A3B8}
+.card{background:#1e293b;border-radius:14px;padding:24px;border:1px solid #334155;margin-bottom:20px}
+.card h2{font-size:18px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;padding:10px 12px;color:#64748b;font-weight:600;border-bottom:1px solid #334155;font-size:12px;text-transform:uppercase;letter-spacing:0.5px}
+td{padding:10px 12px;border-bottom:1px solid #1e293b}
+.risk-box{padding:16px;background:rgba(239,68,68,0.1);border-left:3px solid #EF4444;border-radius:0 8px 8px 0;margin-top:16px;font-size:13px;color:#fca5a5;line-height:1.8}
+.risk-box li{margin-left:20px}
+.footer{text-align:center;padding:20px;color:#475569;font-size:12px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <h1>📈 600519 量化回测报告</h1>
+    <span class="badge">2026-07-03 07:35 · 双均线金叉死叉</span>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-label">总收益率</div><div class="kpi-value" style="color:#10B981">+7.24%</div><div class="kpi-sub">初始 100,000 → 最终 107,237</div></div>
+    <div class="kpi"><div class="kpi-label">年化收益</div><div class="kpi-value up">10.28%</div></div>
+    <div class="kpi"><div class="kpi-label">最大回撤</div><div class="kpi-value down">20.64%</div></div>
+    <div class="kpi"><div class="kpi-label">夏普比率</div><div class="kpi-value neutral">0.59</div></div>
+    <div class="kpi"><div class="kpi-label">胜率</div><div class="kpi-value up">20.0%</div><div class="kpi-sub">5笔交易</div></div>
+    <div class="kpi"><div class="kpi-label">风险等级</div><div class="kpi-value neutral">中</div></div>
+  </div>
+  <div class="card">
+    <h2>📊 权益曲线</h2>
+    <svg viewBox="0 0 760 280" style="width:100%;max-width:800px;height:auto">
+  <defs><linearGradient id="eqg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10B981" stop-opacity="0.3"/><stop offset="100%" stop-color="#10B981" stop-opacity="0.02"/></linearGradient></defs>
+  <rect width="760" height="280" fill="#0f172a" rx="12"/>
+  <line x1="40" y1="210.7" x2="720" y2="210.7" stroke="#475569" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="715" y="205.7" fill="#64748b" font-size="11" text-anchor="end">初始 100,000</text>
+  <polygon points="40,240 40.0,210.7 43.8,210.7 47.6,210.7 51.4,210.7 55.2,210.7 59.0,210.7 62.8,210.7 66.6,210.7 70.4,210.7 74.2,210.7 78.0,210.7 81.8,210.7 85.6,210.7 89.4,210.7 93.2,210.7 97.0,210.7 100.8,210.7 104.6,210.7 108.4,210.7 112.2,210.7 116.0,210.7 119.8,210.7 123.6,210.7 127.4,210.7 131.2,210.7 135.0,210.7 138.8,210.7 142.6,210.7 146.4,210.7 150.2,210.7 154.0,210.7 157.8,210.7 161.6,210.9 165.4,188.8 169.2,191.0 173.0,178.1 176.8,145.1 180.6,101.9 184.4,85.8 188.2,110.2 192.0,125.7 195.8,97.3 199.6,128.6 203.4,154.9 207.2,148.4 210.9,133.9 214.7,115.9 218.5,117.9 222.3,81.7 226.1,95.3 229.9,70.5 233.7,68.7 237.5,69.2 241.3,62.1 245.1,85.2 248.9,86.3 252.7,69.3 256.5,62.8 260.3,59.3 264.1,50.3 267.9,40.0 271.7,92.1 275.5,87.9 279.3,86.4 283.1,88.3 286.9,77.1 290.7,77.1 294.5,77.1 298.3,77.1 302.1,77.1 305.9,77.1 309.7,77.1 313.5,77.1 317.3,77.1 321.1,77.1 324.9,77.1 328.7,77.1 332.5,77.1 336.3,77.1 340.1,77.4 343.9,85.7 347.7,97.2 351.5,111.5 355.3,104.5 359.1,110.7 362.9,139.8 366.7,139.8 370.5,139.8 374.3,139.8 378.1,139.8 381.9,139.8 385.7,139.8 389.5,139.8 393.3,139.8 397.1,139.8 400.9,139.8 404.7,139.8 408.5,139.8 412.3,139.8 416.1,139.8 419.9,139.8 423.7,139.8 427.5,139.8 431.3,139.8 435.1,139.8 438.9,139.8 442.7,139.8 446.5,140.1 450.3,152.8 454.1,150.8 457.9,151.4 461.7,166.5 465.5,160.6 469.3,160.6 473.1,160.6 476.9,160.6 480.7,160.6 484.5,160.6 488.3,160.6 492.1,160.6 495.9,160.6 499.7,160.6 503.5,160.6 507.3,160.6 511.1,160.6 514.9,160.6 518.7,160.6 522.5,160.6 526.3,160.6 530.1,160.6 533.9,160.6 537.7,160.6 541.5,160.8 545.3,156.6 549.1,136.4 552.8,133.2 556.6,169.1 560.4,178.3 564.2,194.5 568.0,177.7 571.8,191.5 575.6,199.4 579.4,199.4 583.2,199.4 587.0,199.4 590.8,199.4 594.6,199.6 598.4,196.2 602.2,178.4 606.0,186.5 609.8,195.4 613.6,226.9 617.4,226.9 621.2,226.9 625.0,226.9 628.8,226.9 632.6,226.9 636.4,226.9 640.2,226.9 644.0,226.9 647.8,226.9 651.6,226.9 655.4,226.9 659.2,226.9 663.0,226.9 666.8,226.9 670.6,226.9 674.4,226.9 678.2,226.9 682.0,226.9 685.8,226.9 689.6,226.9 693.4,227.2 697.2,235.1 701.0,240.0 704.8,210.9 708.6,191.7 712.4,184.9 716.2,167.0 720.0,153.0 720,240" fill="url(#eqg)"/>
+  <polyline points="40.0,210.7 43.8,210.7 47.6,210.7 51.4,210.7 55.2,210.7 59.0,210.7 62.8,210.7 66.6,210.7 70.4,210.7 74.2,210.7 78.0,210.7 81.8,210.7 85.6,210.7 89.4,210.7 93.2,210.7 97.0,210.7 100.8,210.7 104.6,210.7 108.4,210.7 112.2,210.7 116.0,210.7 119.8,210.7 123.6,210.7 127.4,210.7 131.2,210.7 135.0,210.7 138.8,210.7 142.6,210.7 146.4,210.7 150.2,210.7 154.0,210.7 157.8,210.7 161.6,210.9 165.4,188.8 169.2,191.0 173.0,178.1 176.8,145.1 180.6,101.9 184.4,85.8 188.2,110.2 192.0,125.7 195.8,97.3 199.6,128.6 203.4,154.9 207.2,148.4 210.9,133.9 214.7,115.9 218.5,117.9 222.3,81.7 226.1,95.3 229.9,70.5 233.7,68.7 237.5,69.2 241.3,62.1 245.1,85.2 248.9,86.3 252.7,69.3 256.5,62.8 260.3,59.3 264.1,50.3 267.9,40.0 271.7,92.1 275.5,87.9 279.3,86.4 283.1,88.3 286.9,77.1 290.7,77.1 294.5,77.1 298.3,77.1 302.1,77.1 305.9,77.1 309.7,77.1 313.5,77.1 317.3,77.1 321.1,77.1 324.9,77.1 328.7,77.1 332.5,77.1 336.3,77.1 340.1,77.4 343.9,85.7 347.7,97.2 351.5,111.5 355.3,104.5 359.1,110.7 362.9,139.8 366.7,139.8 370.5,139.8 374.3,139.8 378.1,139.8 381.9,139.8 385.7,139.8 389.5,139.8 393.3,139.8 397.1,139.8 400.9,139.8 404.7,139.8 408.5,139.8 412.3,139.8 416.1,139.8 419.9,139.8 423.7,139.8 427.5,139.8 431.3,139.8 435.1,139.8 438.9,139.8 442.7,139.8 446.5,140.1 450.3,152.8 454.1,150.8 457.9,151.4 461.7,166.5 465.5,160.6 469.3,160.6 473.1,160.6 476.9,160.6 480.7,160.6 484.5,160.6 488.3,160.6 492.1,160.6 495.9,160.6 499.7,160.6 503.5,160.6 507.3,160.6 511.1,160.6 514.9,160.6 518.7,160.6 522.5,160.6 526.3,160.6 530.1,160.6 533.9,160.6 537.7,160.6 541.5,160.8 545.3,156.6 549.1,136.4 552.8,133.2 556.6,169.1 560.4,178.3 564.2,194.5 568.0,177.7 571.8,191.5 575.6,199.4 579.4,199.4 583.2,199.4 587.0,199.4 590.8,199.4 594.6,199.6 598.4,196.2 602.2,178.4 606.0,186.5 609.8,195.4 613.6,226.9 617.4,226.9 621.2,226.9 625.0,226.9 628.8,226.9 632.6,226.9 636.4,226.9 640.2,226.9 644.0,226.9 647.8,226.9 651.6,226.9 655.4,226.9 659.2,226.9 663.0,226.9 666.8,226.9 670.6,226.9 674.4,226.9 678.2,226.9 682.0,226.9 685.8,226.9 689.6,226.9 693.4,227.2 697.2,235.1 701.0,240.0 704.8,210.9 708.6,191.7 712.4,184.9 716.2,167.0 720.0,153.0" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="40" y="20" fill="#94a3b8" font-size="12">权益曲线</text>
+  <text x="720" y="272" fill="#64748b" font-size="11" text-anchor="end">最新 107,237</text>
+</svg>
+  </div>
+  <div class="card">
+    <h2>📋 最近交易</h2>
+    <table><thead><tr><th>日期</th><th>方向</th><th>价格</th><th>数量</th></tr></thead><tbody><tr><td>2026-03-24</td><td style="color:#3B82F6">买入</td><td>128.86</td><td>800</td></tr><tr><td>2026-03-31</td><td style="color:#10B981">卖出</td><td>125.69</td><td>800</td></tr><tr><td>2026-04-28</td><td style="color:#3B82F6">买入</td><td>124.14</td><td>800</td></tr><tr><td>2026-05-11</td><td style="color:#10B981">卖出</td><td>118.13</td><td>800</td></tr><tr><td>2026-05-18</td><td style="color:#3B82F6">买入</td><td>121.93</td><td>800</td></tr><tr><td>2026-05-25</td><td style="color:#10B981">卖出</td><td>117.69</td><td>800</td></tr><tr><td>2026-06-23</td><td style="color:#3B82F6">买入</td><td>117.1</td><td>800</td></tr><tr><td>2026-07-02</td><td style="color:#10B981">强平</td><td>128.72</td><td>800</td></tr></tbody></table>
+  </div>
+  <div class="card">
+    <h2>⚠️ 风控提示</h2>
+    <div class="risk-box">
+      <ul>
+        <li>回测结果不代表未来收益，市场有风险</li>
+        <li>实盘有滑点冲击成本，实际收益低于回测</li>
+        <li>建议模拟盘验证1-3个月再实盘</li>
+        <li>单票仓位不超20%，单日亏损5%强制止损</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer">uClaw v4.1 QuantKing · 数据源: mock · 自动生成</div>
+</div>
+</body>
+</html>

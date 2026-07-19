@@ -1,0 +1,392 @@
+# ============================================================
+# uClaw v3.0 MCP 超级工具生态配置
+# 30+ 专业MCP工具服务器，覆盖全行业/全场景
+# ============================================================
+
+mcpServers:
+  # ============================================================
+  # 核心基础工具
+  # ============================================================
+  filesystem:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-filesystem"
+      - "${U3_ROOT}/data"
+      - "${U3_ROOT}/skills"
+      - "${U3_ROOT}/workspace"
+    env:
+      U3_ROOT: "${U3_ROOT}"
+    description: "安全文件系统操作 - 仅允许访问授权目录"
+
+  memory:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-memory"
+    env:
+      MEMORY_PATH: "${U3_ROOT}/data/memory/knowledge.json"
+    description: "持久化记忆系统 - Agent长期记忆和知识存储"
+
+  fetch:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-fetch"
+    env:
+      USER_AGENT: "uClaw/3.0"
+    description: "网页内容抓取 - 支持HTML/Markdown/PDF"
+
+  brave-search:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-brave-search"
+    env:
+      BRAVE_API_KEY: "${BRAVE_API_KEY}"
+    description: "Brave网页搜索 - 实时网络信息检索"
+
+  tavily:
+    command: npx
+    args:
+      - "-y"
+      - "tavily-mcp"
+    env:
+      TAVILY_API_KEY: "${TAVILY_API_KEY}"
+    description: "Tavily AI搜索 - 深度研究专用搜索"
+
+  # ============================================================
+  # 开发工具
+  # ============================================================
+  git:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-git"
+    env:
+      GIT_REPOS_PATH: "${U3_ROOT}/data/repos"
+    description: "Git版本控制 - 克隆/提交/推送/分支管理"
+
+  github:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-github"
+    env:
+      GITHUB_PERSONAL_ACCESS_TOKEN: "${GITHUB_TOKEN}"
+    description: "GitHub API - PR/Issue/仓库管理/CI状态"
+
+  shell:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-shell"
+    env:
+      SHELL_WORKDIR: "${U3_ROOT}/workspace"
+      SHELL_TIMEOUT: "60"
+    description: "安全Shell执行 - 沙箱环境运行命令"
+
+  code-executor:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-execution"
+    env:
+      EXECUTION_TIMEOUT: "30"
+      ALLOWED_LANGUAGES: "python,javascript,typescript,bash"
+      PYTHON_PATH: "${PYTHON}"
+    description: "沙箱代码执行 - 多语言代码验证运行"
+
+  playwright:
+    command: npx
+    args:
+      - "-y"
+      - "@executeautomation/playwright-mcp-server"
+    env:
+      HEADLESS: "true"
+      BROWSER_DATA_DIR: "${U3_ROOT}/data/browser"
+    description: "浏览器自动化 - 网页交互/截图/表单/爬虫"
+
+  puppeteer:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-puppeteer"
+    env:
+      HEADLESS: "true"
+    description: "Puppeteer浏览器 - 高级网页控制"
+
+  # ============================================================
+  # 数据库工具
+  # ============================================================
+  sqlite:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-sqlite"
+      - "${U3_ROOT}/data/databases"
+    env:
+      SQLITE_EXTENSIONS: "1"
+    description: "SQLite数据库 - 本地数据存储和查询"
+
+  postgres:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-postgres"
+      - "${POSTGRES_CONNECTION_STRING}"
+    env:
+      POSTGRES_CONNECTION_STRING: "${POSTGRES_CONNECTION_STRING}"
+    description: "PostgreSQL数据库 - 生产级数据库操作"
+
+  # ============================================================
+  # 文档处理工具
+  # ============================================================
+  pdf:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-pdf"
+    env:
+      PDF_TEMP_DIR: "${U3_ROOT}/data/temp"
+    description: "PDF处理 - 读取/解析/合并/转换PDF"
+
+  docx:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-docx"
+    description: "Word文档 - 读写/编辑/生成docx文件"
+
+  xlsx:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-xlsx"
+    description: "Excel表格 - 读写/公式/数据透视表"
+
+  pptx:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-pptx"
+    description: "PPT演示 - 生成/编辑PowerPoint"
+
+  markdown:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-markdown"
+    description: "Markdown处理 - 渲染/转换/导出"
+
+  # ============================================================
+  # 金融财经工具
+  # ============================================================
+  finance-cn:
+    command: python
+    args:
+      - "-m"
+      - "mcp_server_tushare"
+    env:
+      TUSHARE_TOKEN: "${TUSHARE_TOKEN}"
+      PYTHONPATH: "${PYTHON}"
+    description: "A股金融数据 - 股票/基金/期货/财务数据"
+
+  finance-global:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-alpha-vantage"
+    env:
+      ALPHA_VANTAGE_API_KEY: "${ALPHA_VANTAGE_KEY}"
+    description: "全球金融数据 - 美股/外汇/加密货币"
+
+  finance-calculator:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-finance"
+    description: "金融计算器 - 复利/贷款/投资收益率计算"
+
+  # ============================================================
+  # 图像/多媒体工具
+  # ============================================================
+  image-gen:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-image-generation"
+    env:
+      OPENAI_API_KEY: "${OPENAI_API_KEY}"
+      IMAGE_OUTPUT_DIR: "${U3_ROOT}/data/images"
+    description: "图像生成 - DALL-E/SD3/本地模型"
+
+  image-edit:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-image-editing"
+    description: "图像编辑 - 裁剪/缩放/滤镜/格式转换"
+
+  # ============================================================
+  # 专业领域工具
+  # ============================================================
+  weather:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-weather"
+    env:
+      WEATHER_API_KEY: "${WEATHER_API_KEY}"
+    description: "天气查询 - 全球天气/预报/气象数据"
+
+  maps:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-maps"
+    env:
+      MAPS_API_KEY: "${GOOGLE_MAPS_KEY}"
+    description: "地图服务 - 地理编码/路线/地点搜索"
+
+  slack:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-slack"
+    env:
+      SLACK_BOT_TOKEN: "${SLACK_BOT_TOKEN}"
+      SLACK_TEAM_ID: "${SLACK_TEAM_ID}"
+    description: "Slack消息 - 发送消息/频道管理"
+
+  notion:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-notion"
+    env:
+      NOTION_API_KEY: "${NOTION_API_KEY}"
+    description: "Notion知识库 - 页面/数据库/内容管理"
+
+  # ============================================================
+  # 系统/DevOps工具
+  # ============================================================
+  docker:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-docker"
+    env:
+      DOCKER_HOST: "${DOCKER_HOST}"
+    description: "Docker管理 - 容器/镜像/Compose操作"
+
+  k8s:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-kubernetes"
+    env:
+      KUBECONFIG: "${KUBECONFIG}"
+    description: "Kubernetes - 集群/Pod/Service管理"
+
+  aws:
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-aws"
+    env:
+      AWS_ACCESS_KEY_ID: "${AWS_ACCESS_KEY_ID}"
+      AWS_SECRET_ACCESS_KEY: "${AWS_SECRET_ACCESS_KEY}"
+      AWS_REGION: "${AWS_REGION}"
+    description: "AWS云服务 - EC2/S3/Lambda等资源管理"
+
+  # ============================================================
+  # 本地扩展工具
+  # ============================================================
+  uclaw-tools:
+    command: python
+    args:
+      - "${U3_ROOT}/mcp/uclaw_mcp_server.py"
+    env:
+      U3_ROOT: "${U3_ROOT}"
+      PYTHON: "${PYTHON}"
+    description: "uClaw内置工具 - Token统计/成本管理/系统控制"
+
+# ============================================================
+# MCP工具分组配置
+# ============================================================
+tool_groups:
+  core:
+    - filesystem
+    - memory
+    - fetch
+    - brave-search
+    - tavily
+  dev:
+    - git
+    - github
+    - shell
+    - code-executor
+    - playwright
+    - puppeteer
+  data:
+    - sqlite
+    - postgres
+    - xlsx
+  docs:
+    - pdf
+    - docx
+    - pptx
+    - markdown
+  finance:
+    - finance-cn
+    - finance-global
+    - finance-calculator
+  media:
+    - image-gen
+    - image-edit
+  pro:
+    - weather
+    - maps
+    - slack
+    - notion
+  devops:
+    - docker
+    - k8s
+    - aws
+  all: "*"
+
+# ============================================================
+# Agent默认工具集
+# ============================================================
+agent_default_tools:
+  coordinator:
+    groups: [core, pro]
+  coder:
+    groups: [core, dev, data]
+    extra: [docker]
+  analyst:
+    groups: [core, finance, data]
+    extra: [xlsx]
+  researcher:
+    groups: [core, docs]
+    extra: [arxiv]
+  writer:
+    groups: [core, docs, media]
+  data_scientist:
+    groups: [core, data, dev]
+    extra: [code-executor, xlsx]
+  designer:
+    groups: [core, media]
+  devops:
+    groups: [core, devops, dev]
+  lawyer:
+    groups: [core, docs]
+  doctor:
+    groups: [core]
+  reviewer:
+    groups: [core]
+  translator:
+    groups: [core]
+  teacher:
+    groups: [core, docs]

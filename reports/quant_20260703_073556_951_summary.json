@@ -1,0 +1,15 @@
+{
+  "symbol": "601318",
+  "strategy": "boll_break",
+  "summary": {
+    "total_return": "20.79%",
+    "annual_return": "30.27%",
+    "max_drawdown": "10.34%",
+    "sharpe_ratio": 1.69,
+    "win_rate": "100.0%",
+    "total_trades": 2,
+    "profit_loss": 20787.7,
+    "risk_level": "低"
+  },
+  "period": "1y"
+}

@@ -1,0 +1,209 @@
+{
+  "_meta": {
+    "version": "3.3.0-ultimate",
+    "description": "U盘龙虾全栈AI超级系统 - 终极Token节流配置 + Claude Code/CodeX集成",
+    "updated": "2026-07-02"
+  },
+  "global_rules": {
+    "offline_first": true,
+    "cloud_api_default_blocked": true,
+    "host_zero_write": true,
+    "auto_recover_resources": true,
+    "semantic_cache_enabled": true,
+    "exact_cache_enabled": true,
+    "cache_similarity_threshold": 0.92,
+    "max_context_tokens": 8000,
+    "context_auto_compress": true,
+    "long_text_auto_summarize": true,
+    "multi_agent_cache_share": true
+  },
+  "ai_coding_tools": {
+    "claude_code": {
+      "enabled": true,
+      "name": "Claude Code CLI (Anthropic)",
+      "cli_command": "claude",
+      "models": ["claude-sonnet-4-20250514", "claude-opus-4-20250514", "claude-haiku-4-20250514"],
+      "default_model": "claude-sonnet-4-20250514",
+      "install_method": "npm",
+      "npm_package": "@anthropic-ai/claude-code",
+      "portable": true,
+      "capabilities": ["代码生成", "Debug", "多文件编辑", "Terminal命令", "Git操作", "代码审查", "项目理解"],
+      "provider": "anthropic"
+    },
+    "openai_codex": {
+      "enabled": true,
+      "name": "OpenAI CodeX / o3-mini / GPT-4.1",
+      "cli_command": "codex",
+      "models": ["codex-mini-latest", "gpt-4.1", "gpt-4.1-mini", "gpt-4.1-nano", "o3-mini", "o1"],
+      "default_model": "gpt-4.1-mini",
+      "install_method": "npm",
+      "npm_package": "@openai/codex",
+      "portable": true,
+      "capabilities": ["代码生成", "代码补全", "Bug修复", "代码重构", "测试生成"],
+      "provider": "openai"
+    },
+    "aider": {
+      "enabled": true,
+      "name": "Aider AI Pair Programming",
+      "cli_command": "aider",
+      "models": ["deepseek-chat", "gpt-4o", "claude-sonnet-4-20250514", "glm-4-flash", "qwen3:8b"],
+      "default_model": "deepseek-chat",
+      "install_method": "pip",
+      "pip_package": "aider-chat",
+      "portable": true,
+      "capabilities": ["结对编程", "仓库级编辑", "Git自动提交", "多文件修改", "测试驱动"],
+      "provider": "multi"
+    },
+    "continue_dev": {
+      "enabled": true,
+      "name": "Continue.dev 开源AI编程助手",
+      "vscode_extension": true,
+      "models": ["*"],
+      "portable_config": true,
+      "capabilities": ["IDE内补全", "代码解释", "重构", "单元测试生成"]
+    },
+    "cline": {
+      "enabled": true,
+      "name": "Cline (原Claude Dev) 自主编程Agent",
+      "vscode_extension": true,
+      "default_model": "deepseek-coder",
+      "capabilities": ["自主创建文件", "执行终端命令", "浏览器调试", "全栈开发"]
+    },
+    "cursor_portable": {
+      "enabled": true,
+      "name": "Cursor AI编辑器便携版",
+      "portable_app": true,
+      "capabilities": ["AI代码编辑", "Composer多文件", "代码库问答"]
+    }
+  },
+  "model_routing": {
+    "default_strategy": "free_then_local_then_premium",
+    "coding_strategy": "claude_code_then_codex_then_deepseek_then_local",
+    "free_models": [
+      {"name": "glm-4-flash", "provider": "zhipuai", "priority": 1, "max_tokens": 128000, "cost_per_1m": 0, "use_cases": ["chat", "writing", "office"]},
+      {"name": "qwen-turbo", "provider": "dashscope", "priority": 2, "max_tokens": 128000, "cost_per_1m": 0, "use_cases": ["chat", "writing"]},
+      {"name": "deepseek-chat", "provider": "deepseek", "priority": 3, "max_tokens": 64000, "cost_per_1m": 0.0001, "use_cases": ["chat", "general"]},
+      {"name": "deepseek-coder", "provider": "deepseek", "priority": 3, "max_tokens": 128000, "cost_per_1m": 0.0001, "use_cases": ["coding", "debug"]}
+    ],
+    "local_models": [
+      {"name": "qwen3:8b", "provider": "ollama", "priority": 10, "ram_required_gb": 6, "gpu_required_gb": 5, "use_cases": ["chat", "coding"]},
+      {"name": "deepseek-r1:7b", "provider": "ollama", "priority": 11, "ram_required_gb": 6, "gpu_required_gb": 5, "use_cases": ["reasoning", "coding"]},
+      {"name": "qwen3:4b", "provider": "ollama", "priority": 12, "ram_required_gb": 3, "gpu_required_gb": 3, "use_cases": ["chat"]},
+      {"name": "qwen2.5-coder:7b", "provider": "ollama", "priority": 11, "ram_required_gb": 6, "gpu_required_gb": 5, "use_cases": ["coding"]},
+      {"name": "llama3.2:3b", "provider": "ollama", "priority": 13, "ram_required_gb": 2.5, "gpu_required_gb": 2, "use_cases": ["chat"]},
+      {"name": "codellama:7b", "provider": "ollama", "priority": 12, "ram_required_gb": 5, "gpu_required_gb": 5, "use_cases": ["coding"]}
+    ],
+    "premium_models": [
+      {"name": "claude-sonnet-4-20250514", "provider": "anthropic", "priority": 20, "cost_per_1m_in": 3, "cost_per_1m_out": 15, "use_cases": ["coding", "analysis"], "tool": "claude_code"},
+      {"name": "claude-opus-4-20250514", "provider": "anthropic", "priority": 21, "cost_per_1m_in": 15, "cost_per_1m_out": 75, "use_cases": ["complex_coding"]},
+      {"name": "claude-haiku-4-20250514", "provider": "anthropic", "priority": 22, "cost_per_1m_in": 0.8, "cost_per_1m_out": 4, "use_cases": ["fast_coding"]},
+      {"name": "gpt-4.1", "provider": "openai", "priority": 30, "cost_per_1m_in": 2, "cost_per_1m_out": 8, "use_cases": ["coding"], "tool": "codex"},
+      {"name": "gpt-4.1-mini", "provider": "openai", "priority": 31, "cost_per_1m_in": 0.4, "cost_per_1m_out": 1.6, "use_cases": ["coding"]},
+      {"name": "gpt-4.1-nano", "provider": "openai", "priority": 32, "cost_per_1m_in": 0.1, "cost_per_1m_out": 0.4, "use_cases": ["fast_coding"]},
+      {"name": "o3-mini", "provider": "openai", "priority": 33, "cost_per_1m_in": 1.1, "cost_per_1m_out": 4.4, "use_cases": ["reasoning", "coding"]},
+      {"name": "codex-mini-latest", "provider": "openai", "priority": 34, "cost_per_1m_in": 0.15, "cost_per_1m_out": 0.6, "use_cases": ["coding_autocomplete"]},
+      {"name": "gpt-4o", "provider": "openai", "priority": 35, "cost_per_1m_in": 2.5, "cost_per_1m_out": 10, "use_cases": ["multimodal", "coding"]},
+      {"name": "glm-4-plus", "provider": "zhipuai", "priority": 50, "cost_per_1m_in": 0.05, "cost_per_1m_out": 0.05, "use_cases": ["general"]}
+    ]
+  },
+  "providers": {
+    "anthropic": {
+      "name": "Anthropic Claude",
+      "base_url": "https://api.anthropic.com/v1",
+      "key_env": "ANTHROPIC_API_KEY",
+      "key_file_key": "anthropic",
+      "supports_claude_code": true,
+      "models": ["claude-sonnet-4-20250514", "claude-opus-4-20250514", "claude-haiku-4-20250514"]
+    },
+    "openai": {
+      "name": "OpenAI (GPT/o3/CodeX)",
+      "base_url": "https://api.openai.com/v1",
+      "key_env": "OPENAI_API_KEY",
+      "key_file_key": "openai",
+      "supports_codex": true,
+      "models": ["gpt-4.1", "gpt-4.1-mini", "gpt-4.1-nano", "o3-mini", "codex-mini-latest", "gpt-4o"]
+    },
+    "zhipuai": {
+      "name": "智谱AI (GLM)",
+      "base_url": "https://open.bigmodel.cn/api/paas/v4",
+      "key_env": "ZHIPUAI_API_KEY",
+      "key_file_key": "zhipuai",
+      "models": ["glm-4-flash", "glm-4-plus"]
+    },
+    "dashscope": {
+      "name": "阿里通义千问",
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v4",
+      "key_env": "DASHSCOPE_API_KEY",
+      "key_file_key": "dashscope",
+      "models": ["qwen-turbo", "qwen-plus"]
+    },
+    "deepseek": {
+      "name": "DeepSeek",
+      "base_url": "https://api.deepseek.com/v1",
+      "key_env": "DEEPSEEK_API_KEY",
+      "key_file_key": "deepseek",
+      "models": ["deepseek-chat", "deepseek-coder"]
+    },
+    "ollama": {
+      "name": "本地Ollama",
+      "base_url": "http://127.0.0.1:11434/v1",
+      "local": true,
+      "models": []
+    }
+  },
+  "token_compression": {
+    "enable_prompt_caching": true,
+    "enable_system_prompt_cache": true,
+    "history_max_turns": 20,
+    "history_auto_prune": true,
+    "prune_threshold_tokens": 6000,
+    "summary_model": "glm-4-flash",
+    "redundant_thought_removal": true,
+    "whitespace_normalization": true,
+    "tool_result_truncation": true,
+    "tool_result_max_chars": 4000
+  },
+  "cache_config": {
+    "exact_cache_ttl_hours": 720,
+    "semantic_cache_ttl_hours": 168,
+    "cache_dir": "cache_pool/semantic_cache",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "embedding_local": true,
+    "max_cache_size_mb": 2048,
+    "lru_eviction": true,
+    "code_cache_enabled": true,
+    "code_cache_ttl_hours": 720
+  },
+  "agent_throttling": {
+    "max_concurrent_requests_per_agent": 3,
+    "global_max_concurrent": 8,
+    "request_cooldown_ms": 200,
+    "duplicate_request_dedup": true,
+    "token_budget_per_session": 500000,
+    "budget_warning_threshold": 0.8
+  },
+  "industry_optimization": {
+    "programming": {
+      "context_window_boost": 2.0,
+      "code_cache_enabled": true,
+      "model_preference": "deepseek-coder",
+      "tools": ["claude_code", "codex", "aider", "fs_read", "fs_list", "code_runner", "git"],
+      "auto_use_claude_code": true,
+      "system_prompt_addon": "你是顶级全栈编程专家，擅长所有主流编程语言和框架。优先使用Claude Code/CodeX工具进行代码操作，确保代码可运行、有注释、符合最佳实践。"
+    },
+    "finance": {"number_precision_preserve": true, "data_cache_enabled": true, "model_preference": "glm-4-plus"},
+    "writing": {"style_consistency_check": true, "long_form_support": true, "model_preference": "qwen-turbo"},
+    "research": {"citation_verification": true, "multi_source_compare": true, "model_preference": "glm-4-flash"},
+    "security": {"sandbox_isolation": true, "no_external_network": true, "model_preference": "local"},
+    "legal": {"citation_required": true, "disclaimer_auto_append": true, "model_preference": "glm-4-plus"},
+    "medical": {"disclaimer_required": true, "local_inference_preferred": true, "model_preference": "local"},
+    "robotics": {"real_time_priority": true, "local_only": true, "model_preference": "qwen3:4b"}
+  },
+  "fallback_chain": {
+    "on_timeout": ["retry_free", "switch_to_local", "notify_user"],
+    "on_rate_limit": ["wait_retry", "switch_alt_free", "switch_to_local"],
+    "on_auth_error": ["try_alt_provider", "switch_to_local", "prompt_config"],
+    "on_network_error": ["switch_to_local", "queue_when_online", "notify_offline"],
+    "on_coding_task": ["claude_code", "codex", "deepseek-coder", "local_coder_model"]
+  }
+}

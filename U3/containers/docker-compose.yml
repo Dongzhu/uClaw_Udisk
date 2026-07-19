@@ -1,0 +1,114 @@
+# ============================================================
+# uClaw Portable - Podman/Docker 容器编排
+# 支持一键启动所有服务(LiteLLM代理+本地模型+Agent)
+# 使用: podman-compose up -d  或  docker compose up -d
+# ============================================================
+
+version: "3.8"
+
+services:
+  # ---- LiteLLM 统一代理网关 ----
+  litellm-proxy:
+    image: ghcr.io/berriai/litellm:main-latest
+    container_name: uclaw-litellm
+    restart: unless-stopped
+    ports:
+      - "40911:4000"
+    volumes:
+      - ../ai/litellm/config.yaml:/app/config.yaml:ro
+      - ../ai/cache/litellm:/app/cache
+      - ../ai/cache/embeddings:/app/embeddings
+    environment:
+      - LITELLM_MASTER_KEY=${LITELLM_MASTER_KEY:-uclaw-portable-key}
+      - DASHSCOPE_API_KEY=${DASHSCOPE_API_KEY:-}
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY:-}
+      - MOONSHOT_API_KEY=${MOONSHOT_API_KEY:-}
+      - ZHIPUAI_API_KEY=${ZHIPUAI_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+    command:
+      - "--config"
+      - "/app/config.yaml"
+      - "--port"
+      - "4000"
+      - "--num_workers"
+      - "4"
+    networks:
+      - uclaw-net
+
+  # ---- Ollama 本地模型推理 ----
+  ollama:
+    image: ollama/ollama:latest
+    container_name: uclaw-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ../ai/models/gguf:/root/.ollama/models
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    networks:
+      - uclaw-net
+
+  # ---- OpenClaw Agent (原版) ----
+  openclaw:
+    image: openclaw/openclaw:latest
+    container_name: uclaw-openclaw
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - litellm-proxy
+    environment:
+      - OPENAI_API_BASE=http://litellm-proxy:4000
+      - OPENAI_API_KEY=${LITELLM_MASTER_KEY:-uclaw-portable-key}
+      - OPENCLAW_DATA=/data
+    volumes:
+      - ../data/openclaw:/data
+      - ../skills:/skills
+    networks:
+      - uclaw-net
+
+  # ---- Redis (语义缓存) ----
+  redis:
+    image: redis:7-alpine
+    container_name: uclaw-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - ../ai/cache/redis:/data
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    networks:
+      - uclaw-net
+
+  # ---- Open WebUI (统一聊天界面) ----
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: uclaw-webui
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    depends_on:
+      - litellm-proxy
+      - ollama
+    environment:
+      - OPENAI_API_BASE=http://litellm-proxy:4000/v1
+      - OPENAI_API_KEY=${LITELLM_MASTER_KEY:-uclaw-portable-key}
+      - OLLAMA_BASE_URL=http://ollama:11434
+    volumes:
+      - ../data/webui:/app/backend/data
+    networks:
+      - uclaw-net
+
+networks:
+  uclaw-net:
+    driver: bridge
+
+volumes:
+  uclaw-data:

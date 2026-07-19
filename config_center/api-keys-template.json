@@ -1,0 +1,29 @@
+{
+  "_comment": "龙虾U盘AI系统 - API密钥配置文件",
+  "_instructions": "在下面填入你的API密钥，或在启动菜单选[4]进行配置",
+  "_free_providers": {
+    "zhipuai": {
+      "name": "智谱AI GLM-4-Flash",
+      "url": "https://open.bigmodel.cn",
+      "free_models": ["glm-4-flash"],
+      "note": "完全免费，推荐首配"
+    },
+    "dashscope": {
+      "name": "阿里通义千问",
+      "url": "https://dashscope.aliyuncs.com",
+      "free_models": ["qwen-turbo", "qwen-plus"],
+      "note": "有免费额度"
+    },
+    "deepseek": {
+      "name": "DeepSeek",
+      "url": "https://platform.deepseek.com",
+      "free_models": ["deepseek-chat"],
+      "note": "价格极低，代码能力强"
+    }
+  },
+  "zhipuai": "",
+  "dashscope": "",
+  "deepseek": "",
+  "openai": "",
+  "anthropic": ""
+}

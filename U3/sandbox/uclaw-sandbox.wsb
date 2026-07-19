@@ -1,0 +1,41 @@
+# ============================================================
+# uClaw - Windows Sandbox 配置文件
+# 双击启动Windows Sandbox，自动挂载U盘并加载uClaw环境
+# ============================================================
+
+<Configuration>
+  <!-- 虚拟GPU启用，加速AI推理 -->
+  <VGpu>Enable</VGpu>
+  
+  <!-- 网络启用 -->
+  <Networking>Enable</Networking>
+  
+  <!-- 映射U盘到沙箱内 -->
+  <MappedFolders>
+    <MappedFolder>
+      <HostFolder>U:\</HostFolder>
+      <SandboxFolder>C:\uClaw</SandboxFolder>
+      <ReadOnly>false</ReadOnly>
+    </MappedFolder>
+  </MappedFolders>
+  
+  <!-- 登录后自动启动uClaw -->
+  <LogonCommand>
+    <Command>cmd /c "cd /d C:\uClaw && START-HERE.bat"</Command>
+  </LogonCommand>
+  
+  <!-- 音频输入启用(语音交互) -->
+  <AudioInput>Enable</AudioInput>
+  
+  <!-- 视频输入启用(摄像头) -->
+  <VideoInput>Enable</VideoInput>
+  
+  <!-- 保护客户端剪贴板 -->
+  <ProtectedClient>Disable</ProtectedClient>
+  
+  <!-- 打印机重定向 -->
+  <PrinterRedirection>Disable</PrinterRedirection>
+  
+  <!-- 剪贴板重定向 -->
+  <ClipboardRedirection>Enable</ClipboardRedirection>
+</Configuration>

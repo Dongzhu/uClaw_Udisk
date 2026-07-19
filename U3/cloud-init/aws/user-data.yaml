@@ -1,0 +1,107 @@
+#cloud-config
+# ============================================================
+# uClaw - AWS EC2 / DigitalOcean cloud-init 自动部署
+# 用法: 启动实例时在User Data中粘贴
+# 适用于: AWS EC2, DigitalOcean Droplet, Vultr, Linode等
+# ============================================================
+
+hostname: uclaw-cloud
+
+users:
+  - name: uclaw
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    shell: /bin/bash
+    groups: docker
+
+package_update: true
+packages:
+  - curl
+  - wget
+  - git
+  - python3-pip
+  - python3-venv
+  - docker.io
+  - docker-compose-plugin
+  - ufw
+  - fail2ban
+
+write_files:
+  - path: /opt/uclaw/.env
+    permissions: '0600'
+    content: |
+      # API Keys - fill these in
+      DASHSCOPE_API_KEY=
+      DEEPSEEK_API_KEY=
+      ZHIPUAI_API_KEY=
+      OPENAI_API_KEY=
+      ANTHROPIC_API_KEY=
+
+  - path: /opt/uclaw/docker-compose.yml
+    permissions: '0644'
+    content: |
+      version: "3.8"
+      services:
+        litellm:
+          image: ghcr.io/berriai/litellm:main-latest
+          ports:
+            - "40911:4000"
+          volumes:
+            - ./litellm-config.yaml:/app/config.yaml:ro
+            - ./cache:/app/cache
+          environment:
+            - DASHSCOPE_API_KEY=${DASHSCOPE_API_KEY}
+            - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+            - OPENAI_API_KEY=${OPENAI_API_KEY}
+          command: ["--config", "/app/config.yaml", "--port", "4000"]
+          restart: unless-stopped
+        open-webui:
+          image: ghcr.io/open-webui/open-webui:main
+          ports:
+            - "8080:8080"
+          environment:
+            - OPENAI_API_BASE=http://litellm:4000/v1
+            - OPENAI_API_KEY=uclaw-cloud-key
+          depends_on:
+            - litellm
+          restart: unless-stopped
+
+  - path: /opt/uclaw/litellm-config.yaml
+    content: |
+      model_list:
+        - model_name: gpt-4o-mini
+          litellm_params:
+            model: openai/gpt-4o-mini
+            api_key: os.environ/OPENAI_API_KEY
+        - model_name: claude-haiku
+          litellm_params:
+            model: anthropic/claude-3-5-haiku-20241022
+            api_key: os.environ/ANTHROPIC_API_KEY
+        - model_name: qwen-flash
+          litellm_params:
+            model: dashscope/qwen-flash
+            api_key: os.environ/DASHSCOPE_API_KEY
+        - model_name: deepseek-chat
+          litellm_params:
+            model: deepseek/deepseek-chat
+            api_key: os.environ/DEEPSEEK_API_KEY
+      router_settings:
+        num_retries: 3
+        routing_strategy: least-busy
+        fallbacks:
+          - openai/gpt-4o-mini: ["deepseek/deepseek-chat", "dashscope/qwen-flash"]
+      cache: true
+      api_settings:
+        master_key: "uclaw-cloud-key"
+
+runcmd:
+  - mkdir -p /opt/uclaw/{data,cache}
+  - systemctl enable docker
+  - systemctl start docker
+  - ufw allow 22/tcp
+  - ufw allow 40911/tcp
+  - ufw allow 8080/tcp
+  - ufw --force enable
+  - cd /opt/uclaw && docker compose up -d
+  - echo "uClaw cloud deployment complete!" > /opt/uclaw/DEPLOYED
+  - echo "LiteLLM Proxy: http://$(curl -s ifconfig.me):40911" >> /opt/uclaw/DEPLOYED
+  - echo "Open WebUI: http://$(curl -s ifconfig.me):8080" >> /opt/uclaw/DEPLOYED

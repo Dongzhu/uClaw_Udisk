@@ -1,0 +1,112 @@
+{
+  "_meta": {
+    "version": "3.2.0-ultimate",
+    "description": "MCP全域通信总线网关配置"
+  },
+  "gateway": {
+    "host": "127.0.0.1",
+    "port": 18789,
+    "local_only": true,
+    "auth_token": null,
+    "encryption": "aes256-local",
+    "max_connections": 32,
+    "request_timeout_ms": 30000,
+    "log_level": "INFO",
+    "log_file": "logs/mcp_gateway.log"
+  },
+  "servers": {
+    "filesystem": {
+      "enabled": true,
+      "command": "local-python",
+      "args": ["-m", "mcp_server_filesystem"],
+      "allowed_paths": ["CLAW_ROOT"],
+      "denied_paths": ["C:\\Windows", "/System", "/etc/shadow"],
+      "read_only_host": true
+    },
+    "browser": {
+      "enabled": false,
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-puppeteer"],
+      "requires_network": true,
+      "offline_disabled": true
+    },
+    "git": {
+      "enabled": true,
+      "command": "uvx",
+      "args": ["mcp-server-git"],
+      "repository_path": "CLAW_ROOT"
+    },
+    "sqlite": {
+      "enabled": true,
+      "command": "uvx",
+      "args": ["mcp-server-sqlite", "--db-path", "CLAW_ROOT/memory_store/agent_memory.db"]
+    },
+    "memory": {
+      "enabled": true,
+      "command": "local-python",
+      "args": ["-c", "MCP_MEMORY_SERVER"],
+      "db_path": "CLAW_ROOT/memory_store/"
+    },
+    "calculator": {
+      "enabled": true,
+      "command": "local-python",
+      "args": ["-c", "MCP_CALC_SERVER"],
+      "built_in": true
+    },
+    "time": {
+      "enabled": true,
+      "command": "local-python",
+      "args": ["-c", "MCP_TIME_SERVER"],
+      "built_in": true
+    },
+    "kali_tools": {
+      "enabled": false,
+      "command": "local-python",
+      "args": ["-c", "MCP_KALI_SERVER"],
+      "requires_security_mode": true,
+      "tools": ["nmap", "nikto", "gobuster", "hydra", "john", "sqlmap", "metasploit"]
+    },
+    "ollama": {
+      "enabled": true,
+      "command": "local-python",
+      "args": ["-c", "MCP_OLLAMA_SERVER"],
+      "ollama_host": "http://127.0.0.1:11434",
+      "models_dir": "CLAW_ROOT/models"
+    },
+    "code_runner": {
+      "enabled": true,
+      "command": "local-python",
+      "args": ["-c", "MCP_CODE_RUNNER"],
+      "sandbox": true,
+      "allowed_languages": ["python", "javascript", "node", "bash", "powershell"],
+      "timeout_seconds": 30,
+      "max_output_chars": 10000
+    },
+    "document_parser": {
+      "enabled": true,
+      "command": "local-python",
+      "args": ["-c", "MCP_DOC_PARSER"],
+      "supported_formats": [".pdf", ".docx", ".xlsx", ".pptx", ".md", ".txt", ".json", ".csv"],
+      "offline": true
+    },
+    "vector_search": {
+      "enabled": true,
+      "command": "local-python",
+      "args": ["-c", "MCP_VECTOR_SEARCH"],
+      "db_path": "CLAW_ROOT/vector_db/",
+      "embedding_model_local": true
+    }
+  },
+  "routing": {
+    "auto_discover": false,
+    "allow_dynamic_registration": false,
+    "tool_call_isolation": true,
+    "audit_log": true,
+    "block_host_access": true
+  },
+  "offline_mode": {
+    "disable_network_tools": true,
+    "fallback_to_builtin": true,
+    "network_servers_blacklist": ["browser", "fetch", "web_search"]
+  }
+}

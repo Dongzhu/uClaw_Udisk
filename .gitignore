@@ -1,0 +1,60 @@
+# uClaw Portable - 忽略以下内容(数据/缓存/临时文件)
+
+# Python缓存
+__pycache__/
+*.pyc
+*.pyo
+U3/python/*/
+U3/python/*/
+!U3/python/.gitkeep
+
+# Node.js
+node_modules/
+U3/node/*/
+npm-cache/
+!U3/node/.gitkeep
+
+# 模型文件(大文件，不随框架分发)
+U3/ai/models/hub/
+U3/ai/models/gguf/*.gguf
+U3/ai/models/gguf/blobs/
+U3/ai/models/gguf/manifests/
+!.gitkeep
+
+# 缓存
+U3/ai/cache/litellm/
+U3/ai/cache/embeddings/
+U3/ai/cache/redis/
+*.log
+pid.txt
+litellm.pid
+
+# Agent安装目录
+U3/ai/agents/openclaw/node_modules/
+U3/ai/agents/openclaw-cn/node_modules/
+U3/ai/agents/countbot/*.pyc
+U3/bin/ollama/
+
+# 容器
+U3/containers/storage/
+
+# 用户数据
+U3/data/
+*.db
+*.sqlite
+*.sqlite3
+
+# 临时文件
+/tmp/
+*.tmp
+*.swp
+
+# 密钥文件(安全考虑，不分发)
+U3/config/api-keys.bat
+U3/config/api-keys.sh
+U3/config/.env
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
